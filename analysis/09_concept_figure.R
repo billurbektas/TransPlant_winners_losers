@@ -81,7 +81,7 @@ base <- ggplot(pies) +
   labs(x = "Destination June–August mean temperature (°C)", y = "Destination June–August\nprecipitation (mm, log scale)") +
   theme_classic(base_size = 30 * fs) +
   theme(axis.title = element_text(face = "bold", size = 54 * fs), axis.text = element_text(size = 38 * fs), # larger titles and key (decided 16 Dec)
-        legend.position = "bottom", legend.title = element_text(face = "bold", size = 54 * fs), legend.text = element_text(size = 44 * fs),
+        legend.position = "bottom", legend.title = element_text(face = "bold", size = 54 * fs, hjust = 0.5), legend.text = element_text(size = 44 * fs), # title centred over the bar
         panel.grid.major = element_line(colour = "grey90"), plot.background = element_rect(fill = "white", colour = NA))
 # label sizes in data units, measured on the device the map is drawn on
 f <- tempfile(fileext = ".png"); ragg::agg_png(f, width = MW, height = MW, units = "in", res = 100)
