@@ -60,14 +60,14 @@ for (it in 1:500) for (i in seq_len(nrow(pies) - 1)) for (j in (i + 1):nrow(pies
 }
 pies <- mutate(pies, moved = sqrt((x - x0)^2 + (y - y0)^2) > 0.01) |>
   left_join(distinct(res, experiment_id, gradient_id), by = "experiment_id") |>
-  mutate(label = paste0(sub("_", " ", gradient_id), "\n", round(origin_elevation), " → ", round(destination_elevation), " m"))
+  mutate(label = paste0(sub("_", " ", gradient_id), "\n", round(origin_elevation), " → ", round(destination_elevation))) # metres, said in the caption
 stopifnot(n_distinct(pies$label) == 42) # a name and its elevations tell every experiment apart, no letters needed
 
 # ---- The map without labels; fixed limits, so the labels cannot change the scale -------
 MW <- 45; fs <- MW / 30 # the map is 45 in square; text and lines scale with it (30 in = the reviewed draft)
 warm_cols <- c(low = "#C99A1C", high = "#7B0D1E") # as step 10's warming scale
 p_breaks <- c(150, 200, 300, 400, 600, 800, 1000)
-r_disc <- 0.155; txt_size <- 7.5 * fs; lh <- 0.85
+r_disc <- 0.155; txt_size <- 8 * fs; lh <- 0.85 # larger names (decided 16 Dec); at 8.5 and 9 labels collide
 xlim <- range(pies$x) + c(-1.0, 1.75); ylim <- range(pies$y) + c(-0.75, 0.75) # room on the right for the right-hand labels
 base <- ggplot(pies) +
   geom_segment(data = filter(pies, moved), aes(x0, y0, xend = x, yend = y), colour = "grey25", linewidth = 0.9 * fs) +
@@ -112,9 +112,9 @@ cands <- lapply(seq_len(nrow(pies)), function(i) {
     cost = 10 * (ring - 1) + pref + out)))
 })
 # sides chosen in review (decided 16 Dec); DE Grainau's label goes left so its right side stays free for the lines
-fixed <- c("DE TransAlps\n1850 → 300 m" = "right", "CH Lavey\n2200 → 1400 m" = "below", "CH Calanda\n2000 → 1400 m" = "right",
-           "CH Lavey\n2200 → 1750 m" = "above", "NO Gudmedalen\n1213 → 769 m" = "above", "CN Damxung\n4800 → 4313 m" = "right",
-           "DE Grainau\n1714 → 773 m" = "left")
+fixed <- c("DE TransAlps\n1850 → 300" = "right", "CH Lavey\n2200 → 1400" = "below", "CH Calanda\n2000 → 1400" = "right",
+           "CH Lavey\n2200 → 1750" = "above", "NO Gudmedalen\n1213 → 769" = "above", "CN Damxung\n4800 → 4313" = "right",
+           "DE Grainau\n1714 → 773" = "left")
 side <- list(right = c("right", "upper right", "lower right"), above = c("above", "upper left", "upper right"),
              below = c("below", "lower left", "lower right"), left = c("left", "upper left", "lower left"))
 stopifnot(all(names(fixed) %in% pies$label))
@@ -276,7 +276,7 @@ brace <- function(x, y0, y1, w) { # a curly brace opening to the left, its tip p
 }
 questions <- paste("1.  Are winners and losers", "     consistent over time?", "", "2.  Are they consistent", "     within and across", "     experiments?", "",
                    "3.  Do they differ in", "     their properties?", sep = "\n")
-q4_lines <- strwrap(paste("Given the background climate, the warming and the properties of the species (functional group, functional traits,",
+q4_lines <- strwrap(paste("Given the background climate, the warming and the species' properties (functional group, functional traits,",
                           "phylogeny, climatic niche), can we predict the winners and losers of a new gradient?"), width = 58) # one sentence, wrapped evenly
 q4 <- paste0(c("4.  ", rep("     ", length(q4_lines) - 1)), q4_lines, collapse = "\n")
 right <- ggplot() + coord_fixed(xlim = c(0, RW), ylim = c(0, MH), expand = FALSE) + theme_void() +
