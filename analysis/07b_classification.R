@@ -1,12 +1,12 @@
 # Step 07b: consistent colonizers (Step C, colonizers).
 #
 # PLAN.md: The colonizer story, "Consistent colonizers and context-dependent
-#   arrival"; Fig 3 (mirrors the anchored Fig 2, decided 2 Nov).
+#   arrival"; Fig 4 (mirrors the anchored Fig 3, decided 2 Nov).
 # Reads:  data/derived/07a_colonizers/strength_df_y3.rds (warmed cover, years >= 3);
 #         data/derived/01_relative_cover/cover_long.rds, experiments_kept.csv and
-#         data/derived/prep/sites.rds (non-colonizers; Fig 3 b, c)
+#         data/derived/prep/sites.rds (non-colonizers; Fig 4 b, c)
 # Writes: data/derived/07b_classification/m_C.rds, species_summary.csv;
-#         figures/main/fig3.png (main Fig 3); reports/07b_classification.md
+#         figures/main/fig4.png (main Fig 4); reports/07b_classification.md
 # Checks: 379 colonizer effects; 29 species in at least 3 gradients (117 effects,
 #         24 experiments); 1 consistent non-colonizer set aside, 28 modelled; one
 #         tau2_s per modelled species; the prediction interval equals
@@ -16,8 +16,8 @@
 # residents' Step C model (one fixed mean and one among-experiment variance per
 # species, fitted per species, bobyqa where nlminb fails); a species with no warmed
 # cover in years >= 3 in any of its experiments is a consistent non-colonizer,
-# read from the raw data and set aside (PLAN.md); Fig 3 mirrors the anchored
-# resident Fig 2 (code copied from analysis/04_classification.R), in purple.
+# read from the raw data and set aside (PLAN.md); Fig 4 mirrors the anchored
+# resident Fig 3 (code copied from analysis/04_classification.R), in purple.
 
 suppressPackageStartupMessages({library(dplyr); library(ggplot2); library(metafor)})
 source("R/md_table.R")
@@ -89,14 +89,14 @@ stopifnot(nrow(species_summary) == 29, sum(table(species_summary$class)) == 29) 
 saveRDS(m_C, file.path(out_dir, "m_C.rds"))
 write.csv(mutate(species_summary, class = as.character(class)), file.path(out_dir, "species_summary.csv"), row.names = FALSE)
 
-# ---- Fig 3: mirrors Fig 2 (analysis/04_classification.R:96-183), colonizers --------
+# ---- Fig 4: mirrors Fig 3 (analysis/04_classification.R:96-183), colonizers --------
 # b) c): highest and lowest pooled strength among species in the most gradients
 # reached by at least two species
 top_g <- sort(unique(modelled$n_gradients), decreasing = TRUE)
 top_g <- top_g[sapply(top_g, function(g) sum(modelled$n_gradients >= g) >= 2)][1]
 top <- filter(modelled, n_gradients >= top_g)
 panel_species <- c(top$species[which.max(top$mu)], top$species[which.min(top$mu)])
-# every modelled species is shown: Fig 2's +/- 0.005 rule would hide almost all colonizers
+# every modelled species is shown: Fig 3's +/- 0.005 rule would hide almost all colonizers
 ranges <- filter(species_summary, !is.na(mu)) |> arrange(mu) |> mutate(species = factor(species, levels = species))
 x_lim <- range(c(ranges$lower, ranges$upper)) + c(-1, 1) * 0.03 * diff(range(c(ranges$lower, ranges$upper)))
 ranges$x_lab <- x_lim[1] - 0.01 * diff(x_lim)
@@ -158,7 +158,7 @@ bc <- patchwork::wrap_plots(corner(panel_species[1], "b)"), corner(panel_species
 fig <- patchwork::wrap_plots(pa, bc, ncol = 2, widths = c(2.2, 1)) +
   patchwork::plot_layout(guides = "collect") & theme(legend.position = "bottom", legend.box = "vertical",
     legend.text = element_text(size = 42, face = "bold"), legend.title = element_text(size = 42, face = "bold"))
-ggsave("figures/main/fig3.png", fig, # main Fig 3, anchored (decided 2 Nov)
+ggsave("figures/main/fig4.png", fig, # main Fig 4, anchored (decided 2 Nov)
        width = 44, height = 30, dpi = 100, bg = "white")
 
 # ---- Report ----------------------------------------------------------------------
@@ -183,8 +183,8 @@ report <- c(
   "", "Every species, by pooled warmed cover:", "",
   md_table(arrange(species_summary, desc(mu)) |> transmute(species, class = as.character(class), n_gradients, n_experiments, n_measured_absences,
                                                            mu = f4(mu), se_mu = f4(se_mu), tau = f4(tau), lower = f4(lower), upper = f4(upper))),
-  "", "## Fig 3", "", "![Fig 3](../figures/main/fig3.png)", "",
-  paste0("Fig 3 mirrors Fig 2 (decided 2 Nov). a): point = pooled warmed cover, filled by class; line = 95% prediction interval for a new ",
+  "", "## Fig 4", "", "![Fig 4](../figures/main/fig4.png)", "",
+  paste0("Fig 4 mirrors Fig 3 (decided 2 Nov). a): point = pooled warmed cover, filled by class; line = 95% prediction interval for a new ",
          "experiment, shaded by the number of gradients and labelled gradients (experiments); every modelled species is shown. b) and c): ",
          panel_species[1], " and ", panel_species[2], ", the highest and lowest pooled warmed cover among species in at least ", top_g,
          " gradients; one row per experiment, mean relative cover over years 3 and later in destination controls (hollow) and warmed plots (filled)."),
@@ -192,8 +192,8 @@ report <- c(
   if (length(fallback)) paste0("- Refitted with the bobyqa optimizer after nlminb did not declare convergence: ", paste(fallback, collapse = ", "), ".") else character(),
   if (length(warns)) paste("-", unique(warns)) else if (!length(fallback)) "None." else character(),
   "", "## Deviations from PLAN.md", "",
-  "- Fig 3 mirrors the anchored Fig 2 (two corner panels by Fig 2's rule, destination control to warmed), not PLAN.md's mock with three panels (decided 2 Nov; PLAN.md updated).",
+  "- Fig 4 mirrors the anchored Fig 3 (two corner panels by Fig 3's rule, destination control to warmed), not PLAN.md's mock with three panels (decided 2 Nov; PLAN.md updated).",
   "- Consistent non-colonizers are read in the years 3 and later window used for strength (decided 2 Nov).",
-  "- Fig 2's rule hiding context-dependent species with |pooled strength| below 0.005 is not applied: almost every colonizer would be hidden.")
+  "- Fig 3's rule hiding context-dependent species with |pooled strength| below 0.005 is not applied: almost every colonizer would be hidden.")
 writeLines(report, "reports/07b_classification.md")
 message("Step 07b written: ", paste(sprintf("%s %d", names(table(species_summary$class)), table(species_summary$class)), collapse = "; "))

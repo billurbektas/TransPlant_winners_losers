@@ -2,8 +2,8 @@
 #
 # PLAN.md: The colonizer story, "Q4, the pathways figure", its fallback; the agreed
 #   mock plan_figures/mock_fig7_pathways.png.
-# Reads:  data/derived/04_classification/species_summary.csv (residents, Fig 2);
-#         data/derived/07b_classification/species_summary.csv (colonizers, Fig S2);
+# Reads:  data/derived/04_classification/species_summary.csv (residents, Fig 3);
+#         data/derived/07b_classification/species_summary.csv (colonizers, Fig 4);
 #         data/derived/prep/traits.rds, functional_groups.rds, niche_optima.rds
 # Writes: data/derived/07f_pathways/group_properties.csv, group_summary.csv,
 #         group_tests.csv; figures/main/fig5.png; reports/07f_pathways.md
@@ -13,9 +13,9 @@
 #         3 pairwise tests for each of the 7 properties (21).
 #
 # Decided 2 Nov: PLAN.md's fallback, since Step C found almost nothing
-# consistent: residents grouped by the sign of their pooled net strength mu (Fig 2),
+# consistent: residents grouped by the sign of their pooled net strength mu (Fig 3),
 # losers and winners, against colonizers with pooled net warmed cover above zero
-# (Fig S2), one point per species; Fig 2's loser and winner colours, Fig S2's purple.
+# (Fig 4), one point per species; Fig 3's loser and winner colours, Fig 4's purple.
 # Main Fig 5 (final numbering, decided 2 Nov). Raw property values
 # in their units, on log axes except the thermal optimum; niche optima only where
 # n_obs_sub >= 30, as in the models. Descriptive, no model.
@@ -32,7 +32,7 @@ globalCallingHandlers(warning = function(w) {
 out_dir <- "data/derived/07f_pathways"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-# ---- Groups by the sign of the net effect (Fig 2, Fig S2) -------------------------------
+# ---- Groups by the sign of the net effect (Fig 3, Fig 4) -------------------------------
 res <- read.csv("data/derived/04_classification/species_summary.csv")
 stopifnot(nrow(res) == 74, all(res$mu != 0)) # step 04's resident species, every one with a sign
 res <- transmute(res, species, mu, group = ifelse(mu < 0, "Resident losers", "Resident winners"))
@@ -41,7 +41,7 @@ col <- read.csv("data/derived/07b_classification/species_summary.csv") |> filter
 stopifnot(nrow(col) == 28) # 07b's colonizers less Ranunculus acris, which never arrived
 col <- transmute(col, species, mu, group = "Colonizers")
 groups_def <- c("Resident losers", "Resident winners", "Colonizers")
-cols <- c("Resident losers" = "#D95F2B", "Resident winners" = "#1B9E77", "Colonizers" = "#5E3C99") # Fig 2, Fig S2
+cols <- c("Resident losers" = "#D95F2B", "Resident winners" = "#1B9E77", "Colonizers" = "#5E3C99") # Fig 3, Fig 4
 members <- bind_rows(res, col)
 sizes <- count(members, group) |> arrange(match(group, groups_def))
 both <- intersect(res$species, col$species) # residents at some sites, colonizers at others
@@ -135,8 +135,8 @@ ggsave("figures/main/fig5.png", patchwork::wrap_plots(top, bottom, ncol = 1, hei
 report <- c(
   "# Step 07f: The pathways (Q4), Fig 5", "",
   paste0("PLAN.md's fallback for the pathways figure (decided 2 Nov), since Step C found almost nothing consistent: resident species grouped by the sign of ",
-         "their pooled net strength from step 04 (Fig 2), losers below zero and winners above, against colonizer species whose pooled net warmed cover ",
-         "from 07b (Fig S2) is above zero; one point per species. As the agreed mock: LDMC, LMA, vegetative height, and the thermal and precipitation ",
+         "their pooled net strength from step 04 (Fig 3), losers below zero and winners above, against colonizer species whose pooled net warmed cover ",
+         "from 07b (Fig 4) is above zero; one point per species. As the agreed mock: LDMC, LMA, vegetative height, and the thermal and precipitation ",
          "optima in their units (log axes except the thermal optimum) as dot strips with the group median, and the share of graminoids and woody species ",
          "per group. ", length(both), " species are residents at some sites and colonizers at others, and appear in both pools. Descriptive; no model."),
   "", "## Groups", "", md_table(tibble::tibble(rule = c("resident species (step 04)", "net strength below zero", "net strength above zero",

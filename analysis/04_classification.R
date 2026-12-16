@@ -1,11 +1,11 @@
 # Step 04: consistency across experiments (Step C, residents).
 #
-# PLAN.md: Step C (model as revised 30 Oct); Fig 2 (redesigned 1 Nov).
+# PLAN.md: Step C (model as revised 30 Oct); Fig 3 (redesigned 1 Nov).
 # Reads:  data/derived/03b_strength_y3/strength_df.rds (strength from year 3);
 #         data/derived/01_relative_cover/cover_long.rds, experiments_kept.csv and
-#         data/derived/prep/sites.rds (Fig 2 b, c)
+#         data/derived/prep/sites.rds (Fig 3 b, c)
 # Writes: data/derived/04_classification/m_C.rds, species_summary.csv;
-#         figures/main/fig2.png;
+#         figures/main/fig3.png;
 #         reports/04_classification.md
 # Checks: 1,004 effects; 74 species in at least 3 gradients (523 effects);
 #         one tau2_s per eligible species, in species order; the prediction
@@ -19,7 +19,7 @@
 # its variance estimated at about zero, pulling every mean onto the grand
 # mean). Approved with the plan: se_mu in species_summary. The all-years
 # sensitivity run was dropped on 30 Oct (decided: not needed for now). On 1 Nov
-# the species overview with two species panels became Fig 2, replacing
+# the species overview with two species panels became Fig 3, replacing
 # the lower-vs-upper scatter with corner panels of the original plan.
 
 suppressPackageStartupMessages({library(dplyr); library(ggplot2); library(metafor)})
@@ -87,7 +87,7 @@ utils::write.csv(mutate(species_summary, class = as.character(class)), file.path
 
 named <- filter(species_summary, class != "Context-dependent")
 
-# ---- Fig 2 (main figure, decided 1 Nov): a) species overview, b) c) two species --
+# ---- Fig 3 (main figure, decided 1 Nov): a) species overview, b) c) two species --
 # one row per species: pooled mean (point) and the model's prediction interval
 # for a new experiment (line), the interval that sets the class (decided 30 Oct)
 # species shown in panels b) and c), chosen here so that a) can mark them:
@@ -132,7 +132,7 @@ figS6 <- ggplot(ranges, aes(y = species)) +
         legend.key.width = unit(3.5, "cm"), legend.spacing.x = unit(0.1, "cm"), legend.key.spacing.x = unit(0.6, "cm"), legend.justification = "center", legend.location = "plot", axis.title.x = element_text(face = "bold", size = 46), axis.text.x = element_text(size = 36),
         axis.text.y = element_blank(), axis.ticks.y = element_blank(), axis.line.y = element_blank(),
         plot.margin = margin(15, 40, 15, 565))
-# ---- Fig 2 panels b) and c): best winner and worst loser among the most widely sampled species
+# ---- Fig 3 panels b) and c): best winner and worst loser among the most widely sampled species
 # (decided 1 Nov): among species in the largest number of gradients reached by at least two
 # species (here 12), the highest and the lowest pooled strength; one row per experiment,
 # grouped by gradient, grey arrow from origin-control cover (hollow) to warmed cover (filled; no class colours),
@@ -180,7 +180,7 @@ fig_s6 <- patchwork::wrap_plots(figS6, bc,
   patchwork::plot_layout(guides = "collect") & theme(legend.position = "bottom", legend.box = "vertical",
     legend.text = element_text(size = 42, face = "bold"), legend.title = element_text(size = 42, face = "bold")) # one legend size (decided 2 Nov)
 dir.create("figures/main", recursive = TRUE, showWarnings = FALSE)
-ggsave("figures/main/fig2.png", fig_s6, width = 44, height = 40, dpi = 100, bg = "white")
+ggsave("figures/main/fig3.png", fig_s6, width = 44, height = 40, dpi = 100, bg = "white")
 
 # ---- Report --------------------------------------------------------------
 fmt <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
@@ -214,12 +214,12 @@ report <- c(
   "", "Consistent winners and losers:", "", md_table(consistent),
   "", paste0("Species with tau2_s at about zero (their interval is the uncertainty of the mean alone): ",
              paste(tau0$species, collapse = ", "), "."),
-  "", "## Fig 2", "",
-  "![Fig 2](../figures/main/fig2.png)", "",
-  paste0("Fig 2 b) and c): ", panel_species[1], " and ", panel_species[2], ", the highest and lowest pooled strength among ",
+  "", "## Fig 3", "",
+  "![Fig 3](../figures/main/fig3.png)", "",
+  paste0("Fig 3 b) and c): ", panel_species[1], " and ", panel_species[2], ", the highest and lowest pooled strength among ",
          "species in at least ", top_g, " gradients; one row per experiment (country, origin to destination elevation), mean relative cover over years 3 and later in ",
          "origin controls (hollow) and warmed plots (filled)."),
-  paste0("Fig 2 a): point = pooled strength, filled by class; line = 95% interval including the variation among experiments ",
+  paste0("Fig 3 a): point = pooled strength, filled by class; line = 95% interval including the variation among experiments ",
          "(a line that does not cross zero marks a consistent loser or winner), shaded by the number of gradients and labelled gradients (experiments). ",
          n_hidden, " context-dependent species with a pooled strength between -", min_shown, " and +", min_shown,
          " are not shown."),
@@ -228,7 +228,7 @@ report <- c(
                                paste(fallback, collapse = ", "), ".") else character(),
   if (length(warns)) paste("-", unique(warns)) else if (!length(fallback)) "None." else character(),
   "", "## Deviations from PLAN.md", "",
-  paste("None: PLAN.md Step C was revised on 30 Oct to fixed species means with predict() intervals, and Fig 2",
+  paste("None: PLAN.md Step C was revised on 30 Oct to fixed species means with predict() intervals, and Fig 3",
         "was redesigned on 1 Nov (decided: species overview with two species panels; PLAN.md updated). Decision approved",
         "with the plan: se_mu added to species_summary.")
 )

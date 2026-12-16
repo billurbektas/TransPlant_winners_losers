@@ -8,26 +8,27 @@
 #         data/derived/07a_colonizers/strength_df_y3.rds; the species summaries of steps
 #         04 and 07b; the tables of steps 05 and 07c (weights.csv and ladder_rows.rds name the
 #         ladder rows); the appendix figures written by the steps.
-# Writes: figures/main/fig4.png, fig7.png (the other main figures are written by their steps);
-#         figures/appendix/figS1.png, figS3.png, figS4.png, figS10.png (the other appendix
+# Writes: figures/main/fig7.png (the other main figures are written by their steps);
+#         figures/appendix/figS1.png, figS3.png, figS4.png, figS10a.png, figS10b.png (the other appendix
 #         figures are written by their steps);
 #         tables/tableS1.csv ... tableS6.csv; data/derived/10_figures/fig4_balance.csv,
 #         fig4_pie_counts.csv;
 #         reports/10_figures.md
 # Checks: 42 experiments; 1004 resident effects (703 losers, 301 winners); 264
 #         colonizer effects with warmed cover above zero in 28 experiments; every pie's
-#         slices sum to its species; Fig 4 on the 512 resident and 110 colonizer ladder
+#         slices sum to its species; Fig S10a on the 512 resident and 110 colonizer ladder
 #         effects (39 experiments with modelled residents, 29 with a net loss, 22 with a
 #         colonizer gain of the 24 with modelled colonizers), no two discs overlapping;
 #         every figure number exists exactly once.
 #
-# Decided 2 Nov: one script for the whole step, run without stopping. Seven main
-# figures: 1 Sankey, 2 residents' classification, 3 colonizers' classification, 4
-# climate space, 5 traits (pathways), 6 the residents' ladder; the results-dependent
-# Fig 6 and the old Fig S8 are dropped. Fig S10's pies count Fig 5's classes per experiment:
+# Decided 2 Nov: one script for the whole step, run without stopping. Main figures since
+# 16 Dec: 1 concept (step 09), 2 Sankey, 3 residents' classification, 4 colonizers'
+# classification, 5 traits (pathways), 6 R² and raw heterogeneity, 7 coefficients; the
+# climate space with discs, main Fig 4 until 16 Dec, is appendix Fig S10a beside the pies of
+# Fig S10b. The results-dependent Fig 6 and the old Fig S8 were dropped on 2 Nov. Fig S10b's pies count Fig 5's classes per experiment:
 # residents by the sign of their net strength from year 3 on, colonizers with net warmed
 # cover above zero (07a, so the 14 experiments below the colonizer pool-size rule have no
-# purple); one radius, pies sharing a destination climate fanned out around it. Fig 4 (3 Nov)
+# purple); one radius, pies sharing a destination climate fanned out around it. Fig S10a (3 Nov)
 # draws the same places as discs for the modelled effects: the residents' net change and
 # the colonizers' gain. Each appendix figure is written by its own step.
 
@@ -57,7 +58,7 @@ experiments <- readRDS("data/derived/prep/experiments.rds") |> filter(experiment
 stopifnot(nrow(experiments) == 42, !anyNA(experiments$origin_elevation), !anyNA(experiments$destination_elevation),
           !anyNA(experiments$destination_P_JJA)) # every experiment placed
 
-# ---- Fig 4: the experiments in climate space ---------------------------------------
+# ---- Fig S10a: the experiments in climate space ---------------------------------------
 pies <- bind_rows(count(res, experiment_id, group = ifelse(strength < 0, "Resident losers", "Resident winners")),
                   count(filter(col, strength > 0), experiment_id, group = "Colonizers")) # net warmed cover above zero
 stopifnot(sum(res$strength < 0) == 703, sum(res$strength > 0) == 301, sum(col$strength > 0) == 264) # Fig 5's classes per effect (262 until CH_Calanda2's year 4 was regained, 3 Nov)
@@ -67,12 +68,12 @@ pies <- left_join(select(experiments, experiment_id, origin_elevation, destinati
 stopifnot(sum(pies$`Resident losers` + pies$`Resident winners`) == 1004, sum(pies$Colonizers) == 264,
           sum(pies$Colonizers > 0) == n_distinct(col$experiment_id[col$strength > 0])) # one denominator: counts, not cover
 write.csv(pies, file.path(out_dir, "fig4_pie_counts.csv"), row.names = FALSE)
-# main Fig 4 (decided 3 Nov) shows, for the effects the ladders model (steps 05 and 07c), one disc
+# Fig S10a (decided 3 Nov; main Fig 4 until 16 Dec) shows, for the effects the ladders model (steps 05 and 07c), one disc
 # per experiment: its fill the residents' net change, the sum of their strengths with the sign
 # kept, so that noise cancels instead of piling up as it does in sums of |strength|; its purple
 # ring the colonizers' total warmed cover, measured cover rather than a magnitude. Both are
 # percentage points of the warmed turf from year 3 on, and the colonizers' strength is also their
-# change from the origin controls, where they were never recorded. The pies of Fig S10 count species
+# change from the origin controls, where they were never recorded. The pies of Fig S10b count species
 lad_res <- read.csv("data/derived/05_ladder_fit/weights.csv") |> filter(rowset == "all", model == "Null")
 lad_col <- readRDS("data/derived/07c_ladder_fit/ladder_rows.rds")
 res_lad <- filter(res, effect_id %in% lad_res$effect_id)
@@ -113,7 +114,7 @@ pies <- pies |> left_join(distinct(res, experiment_id, gradient_id), by = "exper
 stopifnot(n_distinct(pies$label) == 42, n_distinct(pies$gradient_id) == 20) # one name per pie, 20 gradients
 warm_scale <- scale_colour_gradient(low = "#C99A1C", high = "#7B0D1E", limits = range(pies$diff_T_JJA), name = "Warming\n(°C, JJA)", guide = guide_colourbar(order = 1)) # order as reviewed
 p_breaks <- c(150, 200, 300, 400, 600, 800, 1000)
-map_under <- function(d) list( # the same layout in Fig 4 and Fig S10: lines and dots under the marks
+map_under <- function(d) list( # the same layout in Fig S10a and Fig S10b: lines and dots under the marks
   geom_segment(data = filter(d, moved), aes(x0, y0, xend = x, yend = y), colour = "grey25", linewidth = 0.9),
   geom_point(data = distinct(filter(d, moved), x0, y0), aes(x0, y0), size = 4)) # the true climate of a moved pie
 map_over <- function(d) list( # labels, scales and theme over the marks
@@ -127,12 +128,12 @@ map_over <- function(d) list( # labels, scales and theme over the marks
   labs(x = "Destination June–August mean temperature (°C)", y = "Destination June–August\nprecipitation (mm, log scale)"),
   big, theme(legend.position = "bottom", legend.key.size = unit(1.4, "cm"), legend.title = element_text(face = "bold"),
              panel.grid.major = element_line(colour = "grey90")))
-# Fig S10: pies counting species, all classified effects
+# Fig S10b: pies counting species, all classified effects
 figS10_map <- ggplot(pies) + map_under(pies) +
   scatterpie::geom_scatterpie(aes(x = x, y = y, r = r), data = mutate(pies, r = r), cols = names(cols), colour = "white", linewidth = 0.3) +
   map_over(pies) + scale_fill_manual(values = cols, breaks = names(cols), name = NULL, guide = guide_legend(order = 2)) + # legend order fixed: ggplot2 otherwise orders them differently between runs
   theme(legend.box = "vertical", legend.key.width = unit(3, "cm"))
-# Fig 4: disc fill capped at ±30 points (beyond drawn at full colour), ring width up to w_max for the
+# Fig S10a: disc fill capped at ±30 points (beyond drawn at full colour), ring width up to w_max for the
 # largest gain; disc and ring stay inside the pie radius, so the pies' spacing holds
 r_in <- 0.16; w_max <- 0.07; net_lim <- 30
 d4 <- left_join(pies, balance, by = "experiment_id") |> mutate(w = w_max * gain / max(gain))
@@ -246,10 +247,10 @@ nodes <- tibble::tribble(
   4, 0, 6, "Pool rule", box(flow$n_experiments[4], flow$n_species[4], flow$n_combinations[4]),
   5, 0, 5, "Pool-size rule", box(flow$n_experiments[5], flow$n_species[5], flow$n_combinations[5]),
   6, -1, 4, "Residents: strength from year 3", box(n_distinct(res$experiment_id), n_distinct(res$species), nrow(res)),
-  7, -1, 3, "Residents: classification (Fig 2)", box(NA_integer_, nrow(s04), sum(s04$n_experiments)),
+  7, -1, 3, "Residents: classification (Fig 3)", box(NA_integer_, nrow(s04), sum(s04$n_experiments)),
   8, -1, 2, "Residents: model comparison (Fig 6)", box(h05$n_experiments, h05$n_species, h05$n_effects),
   9, 1, 4, "Colonizers: warmed cover from year 3", box(n_distinct(col$experiment_id), n_distinct(col$species), nrow(col)),
-  10, 1, 3, "Colonizers: classification (Fig 3)", box(NA_integer_, nrow(s07b), sum(s07b$n_experiments)),
+  10, 1, 3, "Colonizers: classification (Fig 4)", box(NA_integer_, nrow(s07b), sum(s07b$n_experiments)),
   11, 1, 2, "Colonizers: model comparison (Fig S19)", box(n_distinct(lad_col$experiment_id), n_distinct(lad_col$species), nrow(lad_col))) |>
   mutate(counts = sub("NA experiments · ", "", counts))
 edges <- tibble::tribble(
@@ -417,21 +418,22 @@ tableS6 <- bind_rows(mutate(read.csv("data/derived/05_ladder_fit/tableS6.csv"), 
 for (t in paste0("S", 1:6)) write.csv(get(paste0("table", t)), sprintf("tables/table%s.csv", t), row.names = FALSE)
 
 # ---- Write the new figures; copy the reviewed ones under their final numbers ------------
-ggsave("figures/main/fig4.png", fig4, width = 38, height = 28, dpi = 100, bg = "white")
+ggsave("figures/appendix/figS10a.png", fig4, width = 38, height = 28, dpi = 100, bg = "white")
 ggsave("figures/main/fig7.png", fig7, width = 49, height = 36, dpi = 100, bg = "white")
 ggsave("figures/appendix/figS1.png", figS1, width = 34, height = 22, dpi = 100, bg = "white")
 ggsave("figures/appendix/figS3.png", figS3, width = 40, height = 14, dpi = 100, bg = "white")
 ggsave("figures/appendix/figS4.png", figS4, width = 40, height = 26, dpi = 100, bg = "white")
-ggsave("figures/appendix/figS10.png", figS10, width = 38, height = 28, dpi = 100, bg = "white")
+ggsave("figures/appendix/figS10b.png", figS10, width = 38, height = 28, dpi = 100, bg = "white")
 # the appendix follows the order of the analysis (decided 2 Nov); every other appendix figure is
 # written under its number by the step that makes it (S2 by prep P2, S5 to S22 by steps 01 to 07e);
 # S11, the variance box, is drawn by hand and committed as it is (decided 3 Nov)
 fig_index <- tibble::tribble(
   ~figure, ~file, ~content, ~from,
-  "Fig 1", "figures/main/fig1.png", "Sankey of year-specific classes, residents and colonizers", "steps 03, 07a",
-  "Fig 2", "figures/main/fig2.png", "Residents' classification (Step C)", "step 04",
-  "Fig 3", "figures/main/fig3.png", "Colonizers' classification (Step C)", "step 07b",
-  "Fig 4", "figures/main/fig4.png", "The experiments in climate space: residents' net change and colonizers' gain, modelled effects", "this step",
+  "Fig 1", "figures/main/fig1.png", "Concept: the experiments in climate space, resident and novel winners and losers at DE Grainau, the four questions", "step 09",
+  "Fig 2", "figures/main/fig2.png", "Sankey of year-specific classes, residents and colonizers", "steps 03, 07a",
+  "Fig 3", "figures/main/fig3.png", "Residents' classification (Step C)", "step 04",
+  "Fig 4", "figures/main/fig4.png", "Colonizers' classification (Step C)", "step 07b",
+  "Fig S10a", "figures/appendix/figS10a.png", "The experiments in climate space: residents' net change and colonizers' gain, modelled effects", "this step",
   "Fig 5", "figures/main/fig5.png", "Traits of losers, winners and colonizers (pathways)", "step 07f",
   "Fig 6", "figures/main/fig6.png", "R² of the residents' models against the Null, explanatory and predictive, and their raw heterogeneity", "steps 05, 06",
   "Fig 7", "figures/main/fig7.png", "Coefficients of the background climate, Height and LDMC models, residents beside colonizers", "this step",
@@ -444,7 +446,7 @@ fig_index <- tibble::tribble(
   "Fig S7", "figures/appendix/figS7.png", "Losing-winning strength, all years", "step 02",
   "Fig S8", "figures/appendix/figS8.png", "Year-specific classes, residents in at least 3 gradients", "step 03",
   "Fig S9", "figures/appendix/figS9.png", "Strength from year 3 against all years", "step 03b",
-  "Fig S10", "figures/appendix/figS10.png", "The experiments in climate space: pies counting losers, winners and colonizers, all effects", "this step",
+  "Fig S10b", "figures/appendix/figS10b.png", "The experiments in climate space: pies counting losers, winners and colonizers, all effects", "this step",
   "Fig S11", "figures/appendix/figS11.png", "Where each variance component of the ladder comes from (toy table)", "drawn by hand",
   "Fig S12", "figures/appendix/figS12.png", "Spearman and loser/winner skill of the residents' models", "step 06",
   "Fig S13", "figures/appendix/figS13.png", "Change in unexplained variation at each model comparison, residents", "step 05",
@@ -459,31 +461,31 @@ fig_index <- tibble::tribble(
   "Fig S22", "figures/appendix/figS22.png", "Random forest beside metafor, colonizers", "step 07e")
 main_files <- sort(list.files("figures/main", pattern = "^fig[0-9]+\\.png$"))
 stopifnot(identical(sort(main_files), sort(paste0("fig", 1:7, ".png")))) # seven main figures, each exactly once (decided 8 Nov)
-app_files <- list.files("figures/appendix", pattern = "^figS[0-9]+\\.png$")
-stopifnot(all(file.exists(fig_index$file)), setequal(app_files, paste0("figS", 1:22, ".png"))) # S1 to S22, each exactly once
+app_files <- list.files("figures/appendix", pattern = "^figS[0-9]+[ab]?\\.png$")
+stopifnot(all(file.exists(fig_index$file)), setequal(app_files, paste0("figS", c(1:9, "10a", "10b", 11:22), ".png"))) # S1 to S22 with S10 as a and b, each exactly once (16 Dec)
 
 # ---- Report --------------------------------------------------------------------------
 count_tab <- tibble::tibble(
   item = c("experiments", "resident effects (03b)", "net strength below zero", "net strength above zero", "colonizer effects (07a)",
            "net warmed cover above zero", "experiments with colonizers", "experiments without purple", "species analysed (residents or colonizers)",
-           "Fig 4: resident ladder effects", "Fig 4: colonizer ladder effects", "Fig 4: experiments with modelled residents",
-           "Fig 4: experiments with a net resident loss", "Fig 4: experiments with a colonizer gain"),
+           "Fig S10a: resident ladder effects", "Fig S10a: colonizer ladder effects", "Fig S10a: experiments with modelled residents",
+           "Fig S10a: experiments with a net resident loss", "Fig S10a: experiments with a colonizer gain"),
   n = c(nrow(experiments), nrow(res), sum(res$strength < 0), sum(res$strength > 0), nrow(col), sum(col$strength > 0),
         sum(pies$Colonizers > 0), sum(pies$Colonizers == 0), length(analysed), nrow(res_lad), nrow(col_lad), sum(!is.na(balance$net)),
         sum(balance$net < 0, na.rm = TRUE), sum(balance$gain > 0)))
 report <- c(
   "# Step 10: Figures, appendix and report", "",
-  paste0("Draws what no earlier step produced: Fig 4, the ", nrow(experiments), " experiments in climate space with one disc per experiment for the effects the ladders model ",
+  paste0("Draws what no earlier step produced: Fig S10a, the ", nrow(experiments), " experiments in climate space with one disc per experiment for the effects the ladders model ",
          "(", nrow(res_lad), " resident and ", nrow(col_lad), " colonizer effects, steps 05 and 07c): its fill the residents' net change, the sum of their strengths with the sign kept, ",
          "its purple ring the colonizers' total warmed cover, both in percentage points of the warmed turf from year 3 on (decided 3 Nov); ",
-         "Fig S10 the same map with pies counting resident losers and winners (by the sign of their net strength from year 3 on) and colonizers (net warmed cover above zero), all classified effects; Fig S1 the data flow; Fig S3 and Table S4 the phylogenetic axes; Fig S4 the predictors before ",
+         "Fig S10b the same map with pies counting resident losers and winners (by the sign of their net strength from year 3 on) and colonizers (net warmed cover above zero), all classified effects; Fig S1 the data flow; Fig S3 and Table S4 the phylogenetic axes; Fig S4 the predictors before ",
          "standardisation with the niche checks; Tables S1, S2, S3, S5 and S6. Copies the reviewed figures of steps 03 to 07f under their final numbers ",
          "(seven main figures, decided 8 Nov; Fig 7 the coefficients of the background climate, Height and LDMC models, residents beside colonizers). Pies and discs sit at their destination climate; the ", sum(pies$n_shared > 1), " experiments that share a destination climate ",
          "(", n_distinct(paste(pies$x0, pies$y0)[pies$n_shared > 1]), " points) fan out around a black dot at that climate on short lines; no two pies or discs overlap (", sum(pies$moved & pies$n_shared == 1), " pies of different climates had to be pushed apart). ",
          "Each pie is named by its gradient (with a letter where a gradient has several experiments), coloured by warming; the key beside the figure gives each one's origin and destination elevation. ",
          "The ring key is drawn in millimetres and matched to the rings through the drawn panel's scale (", sprintf("%.2f", mm_per_degree), " mm per °C)."),
   "", "## Counts", "", md_table(count_tab),
-  "", "## Fig 4 discs and Fig S10 pies", "", "Fig 4: the modelled residents' net change and the colonizers' gain, percentage points of the warmed turf (empty: no modelled residents). Fig S10: species counts.", "",
+  "", "## Fig S10a discs and Fig S10b pies", "", "Fig S10a: the modelled residents' net change and the colonizers' gain, percentage points of the warmed turf (empty: no modelled residents). Fig S10b: species counts.", "",
   md_table(transmute(left_join(pies, balance, by = "experiment_id"),
                      experiment_id, name = label, elevations, `T (°C)` = round(destination_T_JJA, 1), `P (mm)` = round(destination_P_JJA),
                      `W (°C)` = round(diff_T_JJA, 1),
@@ -492,8 +494,8 @@ report <- c(
   "", paste0("Median over the experiments with modelled residents: net change ", sprintf("%.1f", median(balance$net, na.rm = TRUE)),
              " points; median colonizers' gain where colonizers are modelled ", sprintf("%.1f", median(balance$gain[balance$experiment_id %in% col_lad$experiment_id])), " points."),
   "", "## Figures", "", md_table(fig_index), "",
-  "![Fig 4](../figures/main/fig4.png)", "", "![Fig 7](../figures/main/fig7.png)", "", "![Fig S1](../figures/appendix/figS1.png)", "", "![Fig S3](../figures/appendix/figS3.png)", "",
-  "![Fig S4](../figures/appendix/figS4.png)", "", "![Fig S10](../figures/appendix/figS10.png)",
+  "![Fig S10a](../figures/appendix/figS10a.png)", "", "![Fig 7](../figures/main/fig7.png)", "", "![Fig S1](../figures/appendix/figS1.png)", "", "![Fig S3](../figures/appendix/figS3.png)", "",
+  "![Fig S4](../figures/appendix/figS4.png)", "", "![Fig S10b](../figures/appendix/figS10b.png)",
   "", "## Tables", "",
   md_table(tibble::tibble(table = paste("Table", paste0("S", 1:6)), file = sprintf("tables/table%s.csv", paste0("S", 1:6)),
                           content = c("What each selection removes", "Experiments", "Species list", "Phylogenetic axes", "Variance components per model", "Fixed-effect coefficients per model"),
@@ -503,9 +505,9 @@ report <- c(
   "", "## Warnings captured", "", if (length(warns)) paste("-", unique(warns)) else "None.",
   "", "## Deviations from PLAN.md", "",
   "- One script for the whole step (decided 2 Nov).",
-  "- Seven main figures (decided 2, 7 and 8 Nov): the colonizers' classification Fig 3, the climate space Fig 4, the pathways Fig 5, the models' R² and raw heterogeneity Fig 6, the coefficients of three models Fig 7 (Spearman and skill Fig S12, the change in unexplained variation Fig S13); the results-dependent Fig 6 and the old Fig S8 dropped; appendix S1 to S22 in the order of the analysis; the main figures are written by their own steps.",
+  "- Seven main figures (decided 2, 7, 8 Nov and 16 Dec): the concept figure Fig 1 (step 09), the Sankey Fig 2, the residents' classification Fig 3, the colonizers' classification Fig 4, the pathways Fig 5, the models' R² and raw heterogeneity Fig 6, the coefficients of three models Fig 7 (Spearman and skill Fig S12, the change in unexplained variation Fig S13); the climate space with discs, main Fig 4 until 16 Dec, is appendix Fig S10a beside the count pies, Fig S10b, so the appendix keeps its order; the main figures are written by their own steps.",
   "- Without abundance (decided 7 Nov): no model carries an initial-abundance term; Fig S4 still shows the abundances, which are computed but not modelled.",
-  "- Fig 4 shows the modelled effects as discs, the residents' net change and the colonizers' gain (decided 3 Nov; the cover pies of 2 Nov replaced); Fig S10's pies count Fig 5's classes per experiment, not last-year significance classes; no purple in the experiments below the colonizer pool-size rule (decided 2 Nov).",
+  "- Fig S10a shows the modelled effects as discs, the residents' net change and the colonizers' gain (decided 3 Nov; the cover pies of 2 Nov replaced); Fig S10b's pies count Fig 5's classes per experiment, not last-year significance classes; no purple in the experiments below the colonizer pool-size rule (decided 2 Nov).",
   "- Coefficients, per-gradient metrics and the random forest stay as residents (a) and colonizers (b) files.",
   "- `REPORT.html` not rendered: Quarto is not installed.")
 writeLines(report, "reports/10_figures.md")

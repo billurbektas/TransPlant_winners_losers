@@ -1,6 +1,6 @@
 # Step 10: Figures, appendix and report
 
-Draws what no earlier step produced: Fig 4, the 42 experiments in climate space with one disc per experiment for the effects the ladders model (512 resident and 110 colonizer effects, steps 05 and 07c): its fill the residents' net change, the sum of their strengths with the sign kept, its purple ring the colonizers' total warmed cover, both in percentage points of the warmed turf from year 3 on (decided 3 Nov); Fig S10 the same map with pies counting resident losers and winners (by the sign of their net strength from year 3 on) and colonizers (net warmed cover above zero), all classified effects; Fig S1 the data flow; Fig S3 and Table S4 the phylogenetic axes; Fig S4 the predictors before standardisation with the niche checks; Tables S1, S2, S3, S5 and S6. Copies the reviewed figures of steps 03 to 07f under their final numbers (seven main figures, decided 8 Nov; Fig 7 the coefficients of the background climate, Height and LDMC models, residents beside colonizers). Pies and discs sit at their destination climate; the 15 experiments that share a destination climate (6 points) fan out around a black dot at that climate on short lines; no two pies or discs overlap (0 pies of different climates had to be pushed apart). Each pie is named by its gradient (with a letter where a gradient has several experiments), coloured by warming; the key beside the figure gives each one's origin and destination elevation. The ring key is drawn in millimetres and matched to the rings through the drawn panel's scale (39.55 mm per °C).
+Draws what no earlier step produced: Fig S10a, the 42 experiments in climate space with one disc per experiment for the effects the ladders model (512 resident and 110 colonizer effects, steps 05 and 07c): its fill the residents' net change, the sum of their strengths with the sign kept, its purple ring the colonizers' total warmed cover, both in percentage points of the warmed turf from year 3 on (decided 3 Nov); Fig S10b the same map with pies counting resident losers and winners (by the sign of their net strength from year 3 on) and colonizers (net warmed cover above zero), all classified effects; Fig S1 the data flow; Fig S3 and Table S4 the phylogenetic axes; Fig S4 the predictors before standardisation with the niche checks; Tables S1, S2, S3, S5 and S6. Copies the reviewed figures of steps 03 to 07f under their final numbers (seven main figures, decided 8 Nov; Fig 7 the coefficients of the background climate, Height and LDMC models, residents beside colonizers). Pies and discs sit at their destination climate; the 15 experiments that share a destination climate (6 points) fan out around a black dot at that climate on short lines; no two pies or discs overlap (0 pies of different climates had to be pushed apart). Each pie is named by its gradient (with a letter where a gradient has several experiments), coloured by warming; the key beside the figure gives each one's origin and destination elevation. The ring key is drawn in millimetres and matched to the rings through the drawn panel's scale (39.55 mm per °C).
 
 ## Counts
 
@@ -15,15 +15,15 @@ Draws what no earlier step produced: Fig 4, the 42 experiments in climate space 
 | experiments with colonizers | 28 |
 | experiments without purple | 14 |
 | species analysed (residents or colonizers) | 426 |
-| Fig 4: resident ladder effects | 512 |
-| Fig 4: colonizer ladder effects | 110 |
-| Fig 4: experiments with modelled residents | 39 |
-| Fig 4: experiments with a net resident loss | 29 |
-| Fig 4: experiments with a colonizer gain | 22 |
+| Fig S10a: resident ladder effects | 512 |
+| Fig S10a: colonizer ladder effects | 110 |
+| Fig S10a: experiments with modelled residents | 39 |
+| Fig S10a: experiments with a net resident loss | 29 |
+| Fig S10a: experiments with a colonizer gain | 22 |
 
-## Fig 4 discs and Fig S10 pies
+## Fig S10a discs and Fig S10b pies
 
-Fig 4: the modelled residents' net change and the colonizers' gain, percentage points of the warmed turf (empty: no modelled residents). Fig S10: species counts.
+Fig S10a: the modelled residents' net change and the colonizers' gain, percentage points of the warmed turf (empty: no modelled residents). Fig S10b: species counts.
 
 | experiment_id | name | elevations | T (°C) | P (mm) | W (°C) | Net change | Colonizers' gain | Resident losers | Resident winners | Colonizers |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -76,10 +76,11 @@ Median over the experiments with modelled residents: net change -6.1 points; med
 
 | figure | file | content | from |
 | --- | --- | --- | --- |
-| Fig 1 | figures/main/fig1.png | Sankey of year-specific classes, residents and colonizers | steps 03, 07a |
-| Fig 2 | figures/main/fig2.png | Residents' classification (Step C) | step 04 |
-| Fig 3 | figures/main/fig3.png | Colonizers' classification (Step C) | step 07b |
-| Fig 4 | figures/main/fig4.png | The experiments in climate space: residents' net change and colonizers' gain, modelled effects | this step |
+| Fig 1 | figures/main/fig1.png | Concept: the experiments in climate space, resident and novel winners and losers at DE Grainau, the four questions | step 09 |
+| Fig 2 | figures/main/fig2.png | Sankey of year-specific classes, residents and colonizers | steps 03, 07a |
+| Fig 3 | figures/main/fig3.png | Residents' classification (Step C) | step 04 |
+| Fig 4 | figures/main/fig4.png | Colonizers' classification (Step C) | step 07b |
+| Fig S10a | figures/appendix/figS10a.png | The experiments in climate space: residents' net change and colonizers' gain, modelled effects | this step |
 | Fig 5 | figures/main/fig5.png | Traits of losers, winners and colonizers (pathways) | step 07f |
 | Fig 6 | figures/main/fig6.png | R² of the residents' models against the Null, explanatory and predictive, and their raw heterogeneity | steps 05, 06 |
 | Fig 7 | figures/main/fig7.png | Coefficients of the background climate, Height and LDMC models, residents beside colonizers | this step |
@@ -92,7 +93,7 @@ Median over the experiments with modelled residents: net change -6.1 points; med
 | Fig S7 | figures/appendix/figS7.png | Losing-winning strength, all years | step 02 |
 | Fig S8 | figures/appendix/figS8.png | Year-specific classes, residents in at least 3 gradients | step 03 |
 | Fig S9 | figures/appendix/figS9.png | Strength from year 3 against all years | step 03b |
-| Fig S10 | figures/appendix/figS10.png | The experiments in climate space: pies counting losers, winners and colonizers, all effects | this step |
+| Fig S10b | figures/appendix/figS10b.png | The experiments in climate space: pies counting losers, winners and colonizers, all effects | this step |
 | Fig S11 | figures/appendix/figS11.png | Where each variance component of the ladder comes from (toy table) | drawn by hand |
 | Fig S12 | figures/appendix/figS12.png | Spearman and loser/winner skill of the residents' models | step 06 |
 | Fig S13 | figures/appendix/figS13.png | Change in unexplained variation at each model comparison, residents | step 05 |
@@ -106,7 +107,7 @@ Median over the experiments with modelled residents: net change -6.1 points; med
 | Fig S21 | figures/appendix/figS21.png | Metrics per gradient, colonizers | step 07d |
 | Fig S22 | figures/appendix/figS22.png | Random forest beside metafor, colonizers | step 07e |
 
-![Fig 4](../figures/main/fig4.png)
+![Fig S10a](../figures/appendix/figS10a.png)
 
 ![Fig 7](../figures/main/fig7.png)
 
@@ -116,7 +117,7 @@ Median over the experiments with modelled residents: net change -6.1 points; med
 
 ![Fig S4](../figures/appendix/figS4.png)
 
-![Fig S10](../figures/appendix/figS10.png)
+![Fig S10b](../figures/appendix/figS10b.png)
 
 ## Tables
 
@@ -146,8 +147,8 @@ None.
 ## Deviations from PLAN.md
 
 - One script for the whole step (decided 2 Nov).
-- Seven main figures (decided 2, 7 and 8 Nov): the colonizers' classification Fig 3, the climate space Fig 4, the pathways Fig 5, the models' R² and raw heterogeneity Fig 6, the coefficients of three models Fig 7 (Spearman and skill Fig S12, the change in unexplained variation Fig S13); the results-dependent Fig 6 and the old Fig S8 dropped; appendix S1 to S22 in the order of the analysis; the main figures are written by their own steps.
+- Seven main figures (decided 2, 7, 8 Nov and 16 Dec): the concept figure Fig 1 (step 09), the Sankey Fig 2, the residents' classification Fig 3, the colonizers' classification Fig 4, the pathways Fig 5, the models' R² and raw heterogeneity Fig 6, the coefficients of three models Fig 7 (Spearman and skill Fig S12, the change in unexplained variation Fig S13); the climate space with discs, main Fig 4 until 16 Dec, is appendix Fig S10a beside the count pies, Fig S10b, so the appendix keeps its order; the main figures are written by their own steps.
 - Without abundance (decided 7 Nov): no model carries an initial-abundance term; Fig S4 still shows the abundances, which are computed but not modelled.
-- Fig 4 shows the modelled effects as discs, the residents' net change and the colonizers' gain (decided 3 Nov; the cover pies of 2 Nov replaced); Fig S10's pies count Fig 5's classes per experiment, not last-year significance classes; no purple in the experiments below the colonizer pool-size rule (decided 2 Nov).
+- Fig S10a shows the modelled effects as discs, the residents' net change and the colonizers' gain (decided 3 Nov; the cover pies of 2 Nov replaced); Fig S10b's pies count Fig 5's classes per experiment, not last-year significance classes; no purple in the experiments below the colonizer pool-size rule (decided 2 Nov).
 - Coefficients, per-gradient metrics and the random forest stay as residents (a) and colonizers (b) files.
 - `REPORT.html` not rendered: Quarto is not installed.

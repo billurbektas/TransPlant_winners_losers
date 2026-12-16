@@ -194,7 +194,7 @@ metric_row <- function(key, tag, ylab, lims, last) {
   sw <- tidyr::pivot_wider(s, id_cols = x, names_from = model, values_from = med)
   lab <- left_join(s, summarise(g, top = max(value), .by = x), by = "x") |>
     mutate(xl = x + ifelse(model == "metafor", -0.24, 0.24), yl = top + 0.07 * diff(lims))
-  # empty columns stay empty, no "NA" (as Fig 4, decided 2 Nov)
+  # empty columns stay empty, no "NA" (as the ladder figure, now Fig 6, decided 2 Nov)
   ggplot() + geom_hline(yintercept = 0, colour = "grey60") + geom_polygon(data = vio, aes(x, y, group = id, fill = model), colour = NA, alpha = 0.4) +
     geom_point(data = g, aes(xj, value, colour = model), size = 2.4, alpha = 0.25, show.legend = FALSE) +
     geom_segment(data = sw, aes(x = x - 0.06, xend = x + 0.06, y = metafor, yend = forest), colour = "grey40", linewidth = 1.2) +

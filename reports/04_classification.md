@@ -46,12 +46,12 @@ Consistent winners and losers:
 
 Species with tau2_s at about zero (their interval is the uncertainty of the mean alone): Campanula rotundifolia, Carex norvegica, Carex vaginata, Cerastium fontanum, Euphrasia minima, Festuca ovina, Myosotis alpestris, Omalotheca supina, Parnassia palustris, Poa pratensis, Soldanella alpina, Trifolium repens, Veronica alpina, Veronica serpyllifolia.
 
-## Fig 2
+## Fig 3
 
-![Fig 2](../figures/main/fig2.png)
+![Fig 3](../figures/main/fig3.png)
 
-Fig 2 b) and c): Festuca rubra and Bistorta vivipara, the highest and lowest pooled strength among species in at least 11 gradients; one row per experiment (country, origin to destination elevation), mean relative cover over years 3 and later in origin controls (hollow) and warmed plots (filled).
-Fig 2 a): point = pooled strength, filled by class; line = 95% interval including the variation among experiments (a line that does not cross zero marks a consistent loser or winner), shaded by the number of gradients and labelled gradients (experiments). 18 context-dependent species with a pooled strength between -0.005 and +0.005 are not shown.
+Fig 3 b) and c): Festuca rubra and Bistorta vivipara, the highest and lowest pooled strength among species in at least 11 gradients; one row per experiment (country, origin to destination elevation), mean relative cover over years 3 and later in origin controls (hollow) and warmed plots (filled).
+Fig 3 a): point = pooled strength, filled by class; line = 95% interval including the variation among experiments (a line that does not cross zero marks a consistent loser or winner), shaded by the number of gradients and labelled gradients (experiments). 18 context-dependent species with a pooled strength between -0.005 and +0.005 are not shown.
 
 ## Warnings captured
 
@@ -60,4 +60,4 @@ Fig 2 a): point = pooled strength, filled by class; line = 95% interval includin
 
 ## Deviations from PLAN.md
 
-None: PLAN.md Step C was revised on 30 Oct to fixed species means with predict() intervals, and Fig 2 was redesigned on 1 Nov (decided: species overview with two species panels; PLAN.md updated). Decision approved with the plan: se_mu added to species_summary.
+None: PLAN.md Step C was revised on 30 Oct to fixed species means with predict() intervals, and Fig 3 was redesigned on 1 Nov (decided: species overview with two species panels; PLAN.md updated). Decision approved with the plan: se_mu added to species_summary.

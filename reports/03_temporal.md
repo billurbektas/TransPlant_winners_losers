@@ -1,6 +1,6 @@
 # Step 03: Temporal consistency (Step B, residents)
 
-Each resident species x experiment was classified at years 2, 3, 4 and 6 after transplanting from its year-specific warmed minus origin-control contrast (step 02, p-values with the plot-based df): Winner or Loser at p < 0.05 by the sign of the estimate, otherwise Winner (ns) or Loser (ns). A combination with no cover in any origin-control or warmed plot in that year was not classified there (decided 30 Oct). Between adjacent anchors, for the combinations present at both, the share keeping its sign and Lin's concordance correlation of the two contrasts were computed, with the 4 x 4 flow counts that draw Fig 1a. Year 1 is excluded.
+Each resident species x experiment was classified at years 2, 3, 4 and 6 after transplanting from its year-specific warmed minus origin-control contrast (step 02, p-values with the plot-based df): Winner or Loser at p < 0.05 by the sign of the estimate, otherwise Winner (ns) or Loser (ns). A combination with no cover in any origin-control or warmed plot in that year was not classified there (decided 30 Oct). Between adjacent anchors, for the combinations present at both, the share keeping its sign and Lin's concordance correlation of the two contrasts were computed, with the 4 x 4 flow counts that draw Fig 2a. Year 1 is excluded.
 
 ## Counts per anchor
 
@@ -48,9 +48,9 @@ Each resident species x experiment was classified at years 2, 3, 4 and 6 after t
 | Winner (ns) | 1 | 46 | 49 | 5 |
 | Winner | 0 | 3 | 7 | 2 |
 
-## Fig 1 panel a (main figure)
+## Fig 2 panel a (main figure)
 
-![Fig 1a](../figures/main/fig1.png)
+![Fig 2a](../figures/main/fig2.png)
 
 Strata are drawn to one absolute scale, so columns shrink as experiments end and as species are absent from both groups. Panel b (colonizers) is added by step 07a, which redraws the whole figure; rerun 07a after this step. Columns are evenly spaced: the gap from year 4 to year 6 spans two years, the others one.
 
@@ -66,7 +66,7 @@ The same classes and flows, restricted to the 74 resident species found in at le
 | 3 to 4 | 383 | 0.828 | 0.784 |
 | 4 to 6 | 201 | 0.806 | 0.799 |
 
-![Fig 1a, residents in at least 3 gradients (appendix draft)](../figures/appendix/figS8.png)
+![Fig 2a, residents in at least 3 gradients (appendix draft)](../figures/appendix/figS8.png)
 
 ## Warnings captured
 
@@ -75,4 +75,4 @@ The same classes and flows, restricted to the 74 resident species found in at le
 
 ## Deviations from PLAN.md
 
-Combinations absent from both groups in an anchor year ( 93  of  3,032  anchor contrasts) are not classified there, where PLAN.md's rule would have put their zero contrast in Loser (ns) (decided 30 Oct). Anchors are years 2, 3, 4 and 6 rather than 2, 4 and 6 (decided 30 Oct: agreement between consecutive years rises from year 3 on; PLAN.md updated), labelled Year 2, 3, 4, 6 rather than the mock's First 2, 4, 6 years. Fig 1a is written to figures/main/fig1.png (anchored 2 Nov) and the appendix version to figures/appendix/, not to data/derived/03_temporal/, so that they are committed with the report.
+Combinations absent from both groups in an anchor year ( 93  of  3,032  anchor contrasts) are not classified there, where PLAN.md's rule would have put their zero contrast in Loser (ns) (decided 30 Oct). Anchors are years 2, 3, 4 and 6 rather than 2, 4 and 6 (decided 30 Oct: agreement between consecutive years rises from year 3 on; PLAN.md updated), labelled Year 2, 3, 4, 6 rather than the mock's First 2, 4, 6 years. Fig 2a is written to figures/main/fig2.png (anchored 2 Nov) and the appendix version to figures/appendix/, not to data/derived/03_temporal/, so that they are committed with the report.

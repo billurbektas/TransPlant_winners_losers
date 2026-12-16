@@ -12,6 +12,7 @@ The analysis for the TransPlant "winners and losers" manuscript: which plant spe
 
 - [Motivation](#motivation)
 - [The analysis at a glance](#the-analysis-at-a-glance)
+- [The questions (Fig 1)](#the-questions)
 - [Data and selection](#data-and-selection)
 - [Q1. Time: is a species' response stable from year to year?](#q1-time)
 - [Q2. Consistency: which species win or lose everywhere?](#q2-consistency)
@@ -47,13 +48,15 @@ Here, we use a network of 42 whole-community downslope transplant experiments al
 | [07b](#colonizers) | Step C for colonizers | 1 consistent colonizer among 29 species |
 | [07c–07e](#colonizers) | The ladder, its predictions and the forest for colonizers | median held-out R²: Background climate -0.24, Species-specific responses -0.36 |
 | [07f](#pathways) | Traits of losers, winners and colonizers, compared pairwise | Fig 5; 9 of 21 comparisons below 0.05 |
-| [10](#the-experiments-in-climate-space) | Synthesis figures, appendix and this page | Figs 4, 7, S1–S22 |
+| [09](#the-questions) | The concept figure: the experiments in climate space, resident and novel winners and losers at DE Grainau, the four questions | Fig 1 |
+| [10](#the-experiments-in-climate-space) | Synthesis figures, appendix and this page | Figs 7, S1, S3, S4, S10a, S10b; Tables S1–S6 |
 | [12](reports/12_final_review.md) | Final review: reruns, code, documentation, open issues, statistical weak points | no result changed; decisions listed (3 Nov, on the ladder with abundance) |
 | 16 | The ladder without abundance (7 Nov): steps 05 to 10 redone; 8 Nov: Fig 6 is R² and raw heterogeneity, Fig 7 the coefficients, S12 to S22 renumbered | median held-out R² of every resident model between -0.04 and 0.04 |
+| 17 | The concept figure as main Fig 1 (16 Dec): the Sankey and the two classifications become Figs 2–4, the climate-space discs (main Fig 4 until then) appendix Fig S10a beside the count pies, Fig S10b | Figs 1–4, S10a, S10b |
 
 ![Figure S1](figures/appendix/figS1.png)
 
-**Figure S1.** Data flow from the network database to each analysis. Each box gives the number of experiments, species and species × experiment combinations that remain after the rule written on the arrow above it. The shared steps (grey) split into the resident branch (orange, left), which leads to the classification (Figure 2) and the model comparison (Figures 6 and 7), and the colonizer branch (purple, right), which leads to the colonizer classification (Figure 3) and the colonizer model comparison (Figure S19). The classification boxes count species and their combinations. Table S1 lists what each rule removes.
+**Figure S1.** Data flow from the network database to each analysis. Each box gives the number of experiments, species and species × experiment combinations that remain after the rule written on the arrow above it. The shared steps (grey) split into the resident branch (orange, left), which leads to the classification (Figure 3) and the model comparison (Figures 6 and 7), and the colonizer branch (purple, right), which leads to the colonizer classification (Figure 4) and the colonizer model comparison (Figure S19). The classification boxes count species and their combinations. Table S1 lists what each rule removes.
 
 **Table S1.** What each selection removes. Each row is one rule, in the order the analysis applies it, with the experiments, species and species × experiment combinations it removes and those left. Residents and colonizers split after the pool rule; their later rows count from the row above on their own branch. The table is [`tables/tableS1.csv`](tables/tableS1.csv), written by [`10_figures.R`](analysis/10_figures.R).
 
@@ -71,6 +74,18 @@ Here, we use a network of 42 whole-community downslope transplant experiments al
 | 07b | [07b_classification.R](analysis/07b_classification.R) | Colonizers in at least 3 gradients, as for residents | −4 → 24 | −200 → 29 | −262 → 117 |
 | 05 | [05_ladder_fit.R](analysis/05_ladder_fit.R) | Residents with every property (traits, growth form, phylogeny, niche), so all eleven models use the same rows | −0 → 39 | −3 → 71 | −11 → 512 |
 | 07c | [07c_ladder_fit.R](analysis/07c_ladder_fit.R) | Colonizers with every property, as for residents | −0 → 24 | −2 → 27 | −7 → 110 |
+
+## The questions
+
+**What and why.** One figure sets out what the analysis asks. Left: the 42 experiments in climate space, each at its destination's June–August temperature and precipitation, coloured by the warming applied. Right: one experiment, DE Grainau (1714 → 773 m), opened up into its two kinds of winners and losers. Residents, the species of the origin controls, win or lose relative cover in the warmed turfs; novel species, the species of the destination controls only, arrive in the warmed turfs or do not. Questions 1 and 2 are Q1 and Q2 below; question 3 is the Pathways and the property models of the ladder; question 4, the prediction of a new gradient, is the leave-one-gradient-out route of Q3 and Q4.
+
+**Decisions.** DE Grainau because all four roles are filled there by species with a CC0 silhouette on PhyloPic (16 Dec): Achillea millefolium, resident winner (+1.6 points of relative cover from year 3 on); Lotus corniculatus, resident loser (-0.6); Plantago lanceolata, novel winner (0.9 points of warmed cover); Cynosurus cristatus, in the colonizer pool but never in a warmed turf. The point to be predicted is illustrative and sits inside the cloud of experiments, so that the prediction does not read as extrapolation. The silhouettes are fetched once by `prep/phylopic_silhouettes.R` (outside the project library) and stored in `data/derived/prep/`.
+
+![Figure 1](figures/main/fig1.png)
+
+**Figure 1.** Resident and novel winners and losers across the transplant experiments, and the questions asked. Left: each disc is one of the 42 experiments, placed at its destination's June–August mean temperature and June–August precipitation (log scale, monthly CHELSA data averaged over the experiment's years), coloured by the experimental warming (destination minus origin June–August temperature), and named by its gradient and origin → destination elevation; experiments sharing a destination climate fan out around a black dot. Right: in one experiment (DE Grainau, ringed), a resident winner has higher and a resident loser lower relative cover in warmed communities than in origin controls; a novel winner colonizes the warmed communities and a novel loser does not. Questions: (1) Are winners and losers consistent over time? (2) Are they consistent within and across experiments? (3) Do they differ in their properties? (4) Given the background climate, the warming and the properties of the species, can we predict the winners and losers of a new gradient (dashed disc, illustrative)? Silhouettes from PhyloPic: Achillea millefolium by Seraina Lisa Cappelli (CC0 1.0); Lotus corniculatus by Alexander Neubauer (CC0 1.0); Plantago lanceolata by Guillaume Dera (CC0 1.0); Cynosurus cristatus by Guillaume Dera (CC0 1.0).
+
+Code: [`09_concept_figure.R`](analysis/09_concept_figure.R) · [`prep/phylopic_silhouettes.R`](prep/phylopic_silhouettes.R) · report [09](reports/09_concept_figure.md)
 
 ## Data and selection
 
@@ -133,9 +148,9 @@ strength_y3 <- emmeans::contrast(em_y3, method = "revpairwise")
 DescTools::CCC(contrast_year_a, contrast_year_b)$rho.c$est
 ```
 
-![Figure 1](figures/main/fig1.png)
+![Figure 2](figures/main/fig2.png)
 
-**Figure 1.** Temporal consistency of winners, losers and colonizers. (a) Resident species: each species × experiment is classified at years 2, 3, 4 and 6 after transplantation from its year-specific difference in relative cover between warmed and origin-control turfs, as a significant loser (dark orange), non-significant loser (light orange), non-significant winner (light green) or significant winner (dark green). Stratum height is the number of species × experiment in each class, drawn to one scale across years, so that columns shrink as shorter experiments drop out. Ribbons follow the same species × experiment between years; ribbons that change sign are labelled with their count and the share of their starting class. Below each gap: the share of species × experiment whose difference kept its sign, and Lin's concordance correlation coefficient between the two years' differences, which is 1 only if every species × experiment had the same strength in both years. (b) Colonizing species, the species of the destination vegetation, classified from their year-specific relative cover in warmed turfs as absent, present but not significantly above zero, or present (purple); the numbers below each gap are the share whose presence agreed and the concordance correlation of warmed cover. Year 1 is omitted as transplant shock.
+**Figure 2.** Temporal consistency of winners, losers and colonizers. (a) Resident species: each species × experiment is classified at years 2, 3, 4 and 6 after transplantation from its year-specific difference in relative cover between warmed and origin-control turfs, as a significant loser (dark orange), non-significant loser (light orange), non-significant winner (light green) or significant winner (dark green). Stratum height is the number of species × experiment in each class, drawn to one scale across years, so that columns shrink as shorter experiments drop out. Ribbons follow the same species × experiment between years; ribbons that change sign are labelled with their count and the share of their starting class. Below each gap: the share of species × experiment whose difference kept its sign, and Lin's concordance correlation coefficient between the two years' differences, which is 1 only if every species × experiment had the same strength in both years. (b) Colonizing species, the species of the destination vegetation, classified from their year-specific relative cover in warmed turfs as absent, present but not significantly above zero, or present (purple); the numbers below each gap are the share whose presence agreed and the concordance correlation of warmed cover. Year 1 is omitted as transplant shock.
 
 ![Figure S7](figures/appendix/figS7.png)
 
@@ -143,7 +158,7 @@ DescTools::CCC(contrast_year_a, contrast_year_b)$rho.c$est
 
 ![Figure S8](figures/appendix/figS8.png)
 
-**Figure S8.** Temporal consistency of the residents occurring in at least three gradients, the species of the classification (Figure 2) and the model ladder (Figure 6). As Figure 1a: each species × experiment is classified at years 2, 3, 4 and 6 as a significant or non-significant loser or winner; ribbons follow the same species × experiment between years, and the boxes give the sign agreement and Lin's concordance correlation coefficient between adjacent years.
+**Figure S8.** Temporal consistency of the residents occurring in at least three gradients, the species of the classification (Figure 3) and the model ladder (Figure 6). As Figure 2a: each species × experiment is classified at years 2, 3, 4 and 6 as a significant or non-significant loser or winner; ribbons follow the same species × experiment between years, and the boxes give the sign agreement and Lin's concordance correlation coefficient between adjacent years.
 
 ![Figure S9](figures/appendix/figS9.png)
 
@@ -169,25 +184,25 @@ m <- metafor::rma.mv(yi = strength, V = strength_se^2, random = ~ 1 | effect_id,
 predict(m)   # pi.lb, pi.ub: the prediction interval against zero
 ```
 
-![Figure 2](figures/main/fig2.png)
+![Figure 3](figures/main/fig3.png)
 
-**Figure 2.** Consistent winners, consistent losers and context-dependent species among residents. (a) Each row is a resident species occurring in at least three gradients: the point is its pooled losing-winning strength across experiments, coloured by class, and the line its prediction interval for a new experiment, μ ± 1.96 √(τ² + SE²), which carries both the species' variance among experiments (τ²) and the uncertainty of its pooled strength. A species whose interval lies entirely below zero is a consistent loser, entirely above zero a consistent winner, and otherwise context-dependent. Lines are shaded by the number of gradients the species occurs in, and the numbers give gradients (experiments). Context-dependent species with a pooled strength between −0.005 and 0.005 are omitted, and their number is given. (b, c) The species with the highest and the lowest pooled strength among those found in the most gradients: one row per experiment, labelled by country and the elevation of origin and destination, with an arrow from the species' mean relative cover in origin-control turfs (hollow) to its cover in warmed turfs (filled), years 3 and later.
+**Figure 3.** Consistent winners, consistent losers and context-dependent species among residents. (a) Each row is a resident species occurring in at least three gradients: the point is its pooled losing-winning strength across experiments, coloured by class, and the line its prediction interval for a new experiment, μ ± 1.96 √(τ² + SE²), which carries both the species' variance among experiments (τ²) and the uncertainty of its pooled strength. A species whose interval lies entirely below zero is a consistent loser, entirely above zero a consistent winner, and otherwise context-dependent. Lines are shaded by the number of gradients the species occurs in, and the numbers give gradients (experiments). Context-dependent species with a pooled strength between −0.005 and 0.005 are omitted, and their number is given. (b, c) The species with the highest and the lowest pooled strength among those found in the most gradients: one row per experiment, labelled by country and the elevation of origin and destination, with an arrow from the species' mean relative cover in origin-control turfs (hollow) to its cover in warmed turfs (filled), years 3 and later.
 
 Code: [`04_classification.R`](analysis/04_classification.R) · report [04](reports/04_classification.md)
 
 ## The experiments in climate space
 
-**What and why.** Before the models ask why, the outcomes are laid over the experiments' climate, for the species the models use: the ladder rows, species in at least 3 gradients with every property (512 resident and 110 colonizer effects). Each experiment sits at its destination's summer temperature and precipitation. Its disc is coloured by the residents' net change, the sum of their losing-winning strengths with the sign kept, and ringed in purple by the colonizers' gain, their total warmed cover; both are percentage points of the warmed turf from year 3 on. Summing with the sign kept lets sampling noise cancel; a colonizer was never recorded in the origin controls, so its warmed cover is also its change. The modelled residents lose cover in 29 of the 39 experiments where they occur (median -6.1 points); colonizers gain cover in 22 of the 24 experiments with modelled colonizers.
+**What and why.** Appendix Figs S10a and S10b lay the outcomes over the experiments' climate (the climate space without outcomes is the left of Fig 1), for the species the models use: the ladder rows, species in at least 3 gradients with every property (512 resident and 110 colonizer effects). Each experiment sits at its destination's summer temperature and precipitation. Its disc is coloured by the residents' net change, the sum of their losing-winning strengths with the sign kept, and ringed in purple by the colonizers' gain, their total warmed cover; both are percentage points of the warmed turf from year 3 on. Summing with the sign kept lets sampling noise cancel; a colonizer was never recorded in the origin controls, so its warmed cover is also its change. The modelled residents lose cover in 29 of the 39 experiments where they occur (median -6.1 points); colonizers gain cover in 22 of the 24 experiments with modelled colonizers.
 
-**Decisions.** The modelled effects only, as discs of net change and colonizer gain, not pies of cover shares (3 Nov): a pie of summed magnitudes would add noise to both sides and imply a closed budget. The counts of losers, winners and colonizers over all classified effects are Fig S10 (2 Nov). Discs and pies at their true climate; experiments sharing a destination fan out around a black dot.
+**Decisions.** The modelled effects only, as discs of net change and colonizer gain, not pies of cover shares (3 Nov): a pie of summed magnitudes would add noise to both sides and imply a closed budget. The counts of losers, winners and colonizers over all classified effects are Fig S10b (2 Nov). Discs and pies at their true climate; experiments sharing a destination fan out around a black dot.
 
-![Figure 4](figures/main/fig4.png)
+![Figure S10a](figures/appendix/figS10a.png)
 
-**Figure 4.** The experiments in climate space, and how much cover the modelled residents lost or gained and the colonizers took. Each disc is one experiment, placed at its destination's June–August mean temperature and June–August precipitation (log scale), both from monthly CHELSA data averaged over the experiment's years. Only the species × experiment effects of the model ladders enter: species found in at least 3 gradients that carry every property. The fill is the residents' net change, the sum of their losing-winning strengths in that experiment, in percentage points of relative cover in warmed turfs from year 3 on: orange where they lost cover, green where they gained, white near zero; changes beyond ±30 points are drawn at full colour, and grey discs have no modelled residents. The purple ring is the colonizers' gain, the summed relative cover of the modelled colonizing species in warmed turfs from year 3 on, its width proportional to the gain; discs without a ring have no modelled colonizers or none with cover. Experiments that share a destination fan out around a black dot at the shared climate. Labels name the gradient, with a letter where a gradient holds several experiments, and are coloured by the experimental warming, the difference in June–August temperature between destination and origin; the key on the right gives the origin and destination elevations, from the strongest to the weakest warming. Pies counting losers, winners and colonizers over all classified effects are Figure S10.
+**Figure S10a.** The experiments in climate space, and how much cover the modelled residents lost or gained and the colonizers took. Each disc is one experiment, placed at its destination's June–August mean temperature and June–August precipitation (log scale), both from monthly CHELSA data averaged over the experiment's years. Only the species × experiment effects of the model ladders enter: species found in at least 3 gradients that carry every property. The fill is the residents' net change, the sum of their losing-winning strengths in that experiment, in percentage points of relative cover in warmed turfs from year 3 on: orange where they lost cover, green where they gained, white near zero; changes beyond ±30 points are drawn at full colour, and grey discs have no modelled residents. The purple ring is the colonizers' gain, the summed relative cover of the modelled colonizing species in warmed turfs from year 3 on, its width proportional to the gain; discs without a ring have no modelled colonizers or none with cover. Experiments that share a destination fan out around a black dot at the shared climate. Labels name the gradient, with a letter where a gradient holds several experiments, and are coloured by the experimental warming, the difference in June–August temperature between destination and origin; the key on the right gives the origin and destination elevations, from the strongest to the weakest warming. Pies counting losers, winners and colonizers over all classified effects are Figure S10b.
 
-![Figure S10](figures/appendix/figS10.png)
+![Figure S10b](figures/appendix/figS10b.png)
 
-**Figure S10.** The experiments in climate space with species counts. Each pie is one experiment, placed as in Figure 4, and counts all classified species × experiment effects: resident species with a negative (losers, orange) or positive (winners, green) losing-winning strength from year 3 on in that experiment, and colonizing species with warmed cover above zero (purple; 703, 301 and 264 effects in total). Experiments with fewer than five colonizing species have no colonizer slice.
+**Figure S10b.** The experiments in climate space with species counts. Each pie is one experiment, placed as in Figure S10a, and counts all classified species × experiment effects: resident species with a negative (losers, orange) or positive (winners, green) losing-winning strength from year 3 on in that experiment, and colonizing species with warmed cover above zero (purple; 703, 301 and 264 effects in total). Experiments with fewer than five colonizing species have no colonizer slice.
 
 Code: [`10_figures.R`](analysis/10_figures.R) · report [10](reports/10_figures.md)
 
@@ -290,7 +305,7 @@ Code: [`05_ladder_fit.R`](analysis/05_ladder_fit.R) · [`06_ladder_predict.R`](a
 
 ## Colonizers
 
-**What and why.** The second way of winning is arriving. A colonizer's strength in an experiment is its relative cover in the warmed turfs, years 3 and later, estimated with the residents' model terms on the warmed plots alone. The colonizers then run through the same steps as the residents: year-specific presence classes (Fig 1b), Step C (Fig 3), the ladder fitted and predicted (Figs S18–S21) and the forest (Fig S22).
+**What and why.** The second way of winning is arriving. A colonizer's strength in an experiment is its relative cover in the warmed turfs, years 3 and later, estimated with the residents' model terms on the warmed plots alone. The colonizers then run through the same steps as the residents: year-specific presence classes (Fig 2b), Step C (Fig 4), the ladder fitted and predicted (Figs S18–S21) and the forest (Fig S22).
 
 **Decisions.**
 - Warmed plots only (2 Nov): a contrast against the destination controls measures the lag, not arrival.
@@ -311,9 +326,9 @@ strength <- emmeans::emmeans(m, ~ species, at = list(year = years_3_on), df = df
 # the ladder as for residents (Table 1), without abundance
 ```
 
-![Figure 3](figures/main/fig3.png)
+![Figure 4](figures/main/fig4.png)
 
-**Figure 3.** Consistent colonizers, context-dependent colonizers and consistent non-colonizers. (a) Each row is a colonizing species occurring in at least three gradients: the point is its pooled relative cover in warmed turfs from year 3 on, across experiments, and the line its prediction interval for a new experiment. A species whose interval lies entirely above zero arrived in every experiment (consistent colonizer); one whose interval reaches zero arrived in some experiments and not in others (context-dependent). Species never present in warmed turfs from year 3 on are consistent non-colonizers, given as a count. Lines are shaded by the number of gradients, and the numbers give gradients (experiments). (b, c) The colonizers with the highest and the lowest pooled warmed cover among those in the most gradients: one row per experiment, with the species' mean relative cover in destination-control turfs (hollow) joined by a line to its cover in warmed turfs (filled).
+**Figure 4.** Consistent colonizers, context-dependent colonizers and consistent non-colonizers. (a) Each row is a colonizing species occurring in at least three gradients: the point is its pooled relative cover in warmed turfs from year 3 on, across experiments, and the line its prediction interval for a new experiment. A species whose interval lies entirely above zero arrived in every experiment (consistent colonizer); one whose interval reaches zero arrived in some experiments and not in others (context-dependent). Species never present in warmed turfs from year 3 on are consistent non-colonizers, given as a count. Lines are shaded by the number of gradients, and the numbers give gradients (experiments). (b, c) The colonizers with the highest and the lowest pooled warmed cover among those in the most gradients: one row per experiment, with the species' mean relative cover in destination-control turfs (hollow) joined by a line to its cover in warmed turfs (filled).
 
 ![Figure S17](figures/appendix/figS17.png)
 
@@ -345,11 +360,11 @@ Code: [`07a_colonizers.R`](analysis/07a_colonizers.R) · [`07b_classification.R`
 
 ## Pathways
 
-**What and why.** Do resident winners and colonizers draw on different kinds of species? Step C found too few consistent species for the planned groups, so the figure takes the plan's fallback, with losers added: residents by the sign of their pooled strength (Fig 2), colonizers with pooled warmed cover above zero (Fig 3), one point per species. Each pair of groups is compared for each property (7 Nov): Wilcoxon rank-sum tests for the continuous properties and Fisher's exact tests for the growth-form shares, Holm-corrected over the three pairs of a property; 9 of the 21 comparisons fall below 0.05. The 15 species found among both residents and colonizers make the resident–colonizer comparisons not fully independent, and related species are counted as independent.
+**What and why.** Do resident winners and colonizers draw on different kinds of species? Step C found too few consistent species for the planned groups, so the figure takes the plan's fallback, with losers added: residents by the sign of their pooled strength (Fig 3), colonizers with pooled warmed cover above zero (Fig 4), one point per species. Each pair of groups is compared for each property (7 Nov): Wilcoxon rank-sum tests for the continuous properties and Fisher's exact tests for the growth-form shares, Holm-corrected over the three pairs of a property; 9 of the 21 comparisons fall below 0.05. The 15 species found among both residents and colonizers make the resident–colonizer comparisons not fully independent, and related species are counted as independent.
 
 ![Figure 5](figures/main/fig5.png)
 
-**Figure 5.** Species properties of resident losers, resident winners and colonizers. Residents are grouped by the sign of their pooled losing-winning strength across experiments (Figure 2), and colonizers are those with a pooled warmed cover above zero (Figure 3); one point per species. (a) Leaf dry matter content (LDMC), leaf mass per area (LMA), vegetative height, thermal optimum and precipitation optimum, with the group median as a horizontal bar; log axes except for the thermal optimum. Climatic optima are shown only for species with at least 30 occurrence records. (b) Share of graminoids and of woody species in each group, with group sizes. Brackets in (a) and the lines under (b) compare each pair of groups: Wilcoxon rank-sum tests (a) and Fisher's exact tests (b), Holm-corrected over the three pairs of each property; * p < 0.05, ** p < 0.01, *** p < 0.001, ns not significant. A species that is a resident in some experiments and a colonizer in others appears in both groups.
+**Figure 5.** Species properties of resident losers, resident winners and colonizers. Residents are grouped by the sign of their pooled losing-winning strength across experiments (Figure 3), and colonizers are those with a pooled warmed cover above zero (Figure 4); one point per species. (a) Leaf dry matter content (LDMC), leaf mass per area (LMA), vegetative height, thermal optimum and precipitation optimum, with the group median as a horizontal bar; log axes except for the thermal optimum. Climatic optima are shown only for species with at least 30 occurrence records. (b) Share of graminoids and of woody species in each group, with group sizes. Brackets in (a) and the lines under (b) compare each pair of groups: Wilcoxon rank-sum tests (a) and Fisher's exact tests (b), Holm-corrected over the three pairs of each property; * p < 0.05, ** p < 0.01, *** p < 0.001, ns not significant. A species that is a resident in some experiments and a colonizer in others appears in both groups.
 
 Code: [`07f_pathways.R`](analysis/07f_pathways.R) · report [07f](reports/07f_pathways.md)
 
@@ -377,10 +392,10 @@ prep/                               data preparation, a targets pipeline
   tnrs/                               TNRS cache, so names resolve the same way offline
   provenance/                         checksums and receipts of the external inputs and of the backups made
                                       before the rebuild
-  gbif_niche.R, update_tnrs_cache.R   run by hand outside the pipeline: the GBIF download (P6) and
-                                      the TNRS cache
+  gbif_niche.R, update_tnrs_cache.R,  run by hand outside the pipeline: the GBIF download (P6), the
+  phylopic_silhouettes.R              TNRS cache and the Fig 1 silhouettes (PhyloPic, outside renv)
 analysis/                           one script per step, run in order, each reading only data/derived/
-  01_relative_cover.R ... 07f_pathways.R, 10_figures.R
+  01_relative_cover.R ... 07f_pathways.R, 09_concept_figure.R, 10_figures.R
   additional_checks/                  side checks that feed no step (the paused GEN slope check)
 R/                                  functions used by two or more scripts: fit_experiment, fit_model,
                                     h_species, species_deviation, metrics_gradient, ladder_figures,
@@ -390,8 +405,8 @@ data/                               raw inputs, read only (SQLite network databa
   derived/NN_<step>/                  each step's outputs: tables, fitted models (.rds), fold caches
 figures/
   main/                               Figs 1 to 7, each written by the step that makes it
-  appendix/                           Figs S1 to S22, in the order of the analysis, each written by
-                                      the step that makes it (S11, the variance box, drawn by hand)
+  appendix/                           Figs S1 to S22 (S10 as S10a and S10b), in the order of the analysis,
+                                      each written by the step that makes it (S11, the variance box, drawn by hand)
 tables/                             Tables S1 to S6 (Tables 1 and 2, the models and comparisons, are in this page)
 reports/                            one review report per step; REPORT.qmd collects them
 plan_figures/                       the mock figures agreed while planning (local, not in git)
@@ -405,7 +420,7 @@ Each step was planned, run and reviewed on its own branch (`step-NN-<name>`; ste
 ```sh
 Rscript -e 'renv::restore()'
 Rscript -e 'targets::tar_make(script = "prep/_targets.R", store = "prep/_targets")'
-LANG=en_US.UTF-8 Rscript analysis/01_relative_cover.R   # then 02, 03, 03b, 04, 05, 06, 06b, 07a-07f, 10
+LANG=en_US.UTF-8 Rscript analysis/01_relative_cover.R   # then 02, 03, 03b, 04, 05, 06, 06b, 07a-07f, 09, 10
 # (12 is the record of the 3 Nov review, on the ladder with abundance, and is not rerun)
 ```
 

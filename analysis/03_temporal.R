@@ -1,11 +1,11 @@
 # Step 03: temporal consistency (Step B, residents).
 #
 # PLAN.md: Step B (classes at anchors 2, 3, 4, 6; sign agreement and Lin's CCC
-#   between adjacent anchors; flows for Fig 1); Figure map and Fig 1 caption.
+#   between adjacent anchors; flows for Fig 2); Figure map and Fig 2 caption.
 # Reads:  data/derived/02_strength/by_year.rds;
 #         data/derived/01_relative_cover/cover_long.rds (absence per year)
 # Writes: data/derived/03_temporal/classes_by_anchor.rds, stability.csv,
-#         flows.rds, stability_3gradients.csv; figures/main/fig1.png (panel a; anchored 2 Nov),
+#         flows.rds, stability_3gradients.csv; figures/main/fig2.png (panel a; anchored 2 Nov),
 #         figures/appendix/figS8.png;
 #         reports/03_temporal.md
 # Checks: 4,537 yearly contrasts; 3,032 at the anchors (1,004, 900, 700,
@@ -93,12 +93,12 @@ saveRDS(select(classes, species, experiment_id, year, estimate, class), file.pat
 utils::write.csv(select(stability, pair, n, sign_agreement, ccc), file.path(out_dir, "stability.csv"), row.names = FALSE)
 saveRDS(setNames(stability$flows, stability$pair), file.path(out_dir, "flows.rds"))
 
-# ---- Fig 1 panel a (main figure, anchored 2 Nov) -------------------------
+# ---- Fig 2 panel a (main figure, anchored 2 Nov) -------------------------
 # Strata are stacked bars on one absolute count scale (top down: Loser to
 # Winner); a ribbon joins the combinations present at two adjacent anchors.
 # Drawn by hand: a stratum also holds combinations without a ribbon.
 cols <- c("Loser" = "#D95F2B", "Loser (ns)" = "#F0A07A", "Winner (ns)" = "#8FD3B6", "Winner" = "#1B9E77")
-# drawn twice (decided 2 Nov): all residents (main Fig 1a) and the residents in at
+# drawn twice (decided 2 Nov): all residents (main Fig 2a) and the residents in at
 # least 3 gradients that the classification and the ladder use (appendix)
 draw_fig1 <- function(classes, stability, file) {
 gap <- 0.025 * max(table(classes$year)); w <- 0.08; xpos <- setNames(seq_along(anchors), anchors)
@@ -165,7 +165,7 @@ fig <- ggplot() +
 ggsave(file, fig, width = 14, height = 8.5, dpi = 150, bg = "white")
 switches
 }
-switches <- draw_fig1(classes, stability, "figures/main/fig1.png")
+switches <- draw_fig1(classes, stability, "figures/main/fig2.png")
 
 # appendix: the same figure on the residents in at least 3 gradients (decided
 # 2 Nov), the species that steps 04 and 05 use
@@ -196,15 +196,15 @@ report <- c(
          "at p < 0.05 by the sign of the estimate, otherwise Winner (ns) or Loser (ns). A combination with no cover in ",
          "any origin-control or warmed plot in that year was not classified there (decided 30 Oct). Between adjacent ",
          "anchors, for the combinations present at both, the share keeping its sign and Lin's concordance correlation ",
-         "of the two contrasts were computed, with the 4 x 4 flow counts that draw Fig 1a. Year 1 is excluded."),
+         "of the two contrasts were computed, with the 4 x 4 flow counts that draw Fig 2a. Year 1 is excluded."),
   "", "## Counts per anchor", "", md_table(anchor_table),
   "", "## Stability between anchors (`stability.csv`)", "",
   md_table(mutate(select(stability, pair, n, sign_agreement, ccc),
                   sign_agreement = sprintf("%.3f", sign_agreement), ccc = sprintf("%.3f", ccc))),
   "", "## Flows (`flows.rds`)", "",
   unlist(lapply(seq_len(nrow(stability)), function(k) flow_md(stability$flows[[k]], paste0("Year ", anchors[k], " to year ", anchors[k + 1])))),
-  "## Fig 1 panel a (main figure)", "",
-  "![Fig 1a](../figures/main/fig1.png)", "",
+  "## Fig 2 panel a (main figure)", "",
+  "![Fig 2a](../figures/main/fig2.png)", "",
   paste0("Strata are drawn to one absolute scale, so columns shrink as experiments end and as species are absent from ",
          "both groups. Panel b (colonizers) is added by step 07a, which redraws the whole figure; rerun 07a after this step. Columns are evenly spaced: the gap from year 4 to year 6 spans two years, ",
          "the others one."),
@@ -219,13 +219,13 @@ report <- c(
          "."), "",
   md_table(mutate(select(stability3, pair, n, sign_agreement, ccc),
                   sign_agreement = sprintf("%.3f", sign_agreement), ccc = sprintf("%.3f", ccc))), "",
-  "![Fig 1a, residents in at least 3 gradients (appendix draft)](../figures/appendix/figS8.png)",
+  "![Fig 2a, residents in at least 3 gradients (appendix draft)](../figures/appendix/figS8.png)",
   "", "## Warnings captured", "", if (length(warns)) paste("-", unique(warns)) else "None.",
   "", "## Deviations from PLAN.md", "",
   paste("Combinations absent from both groups in an anchor year (", sum(absent_counts$absent), " of ", fmt(nrow(at_anchor)),
         " anchor contrasts) are not classified there, where PLAN.md's rule would have put their zero contrast in",
         "Loser (ns) (decided 30 Oct). Anchors are years 2, 3, 4 and 6 rather than 2, 4 and 6 (decided 30 Oct: agreement between consecutive years rises from year 3 on; PLAN.md updated), labelled Year 2, 3, 4, 6 rather than the mock's First 2, 4, 6 years.",
-        "Fig 1a is written to figures/main/fig1.png (anchored 2 Nov) and the appendix version to figures/appendix/, not to",
+        "Fig 2a is written to figures/main/fig2.png (anchored 2 Nov) and the appendix version to figures/appendix/, not to",
         "data/derived/03_temporal/, so that they are committed with the report.")
 )
 writeLines(report, "reports/03_temporal.md")

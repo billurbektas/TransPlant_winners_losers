@@ -78,9 +78,9 @@ All years against years 3 and later, on the 379 effects with both: Pearson r 0.9
 
 ![Stability](../figures/appendix/figS17.png)
 
-## Fig 1
+## Fig 2
 
-![Fig 1](../figures/main/fig1.png)
+![Fig 2](../figures/main/fig2.png)
 
 Panel a is step 03's, redrawn from its saved classes and flows with the same code; panel b the colonizers below it (decided 2 Nov). Ribbons between absent and present are labelled where they enter the next anchor, with their count and their share of the class they started from; those that start or end in Present are drawn darker.
 

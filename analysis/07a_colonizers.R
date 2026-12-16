@@ -1,15 +1,15 @@
 # Step 07a: colonizer strength and presence flows (Steps A and B, colonizers).
 #
 # PLAN.md: The colonizer story, "Strength: arrival, not change" and "Temporal
-#   consistency"; Figure map and Fig 1 caption (panel b).
+#   consistency"; Figure map and Fig 2 caption (panel b).
 # Reads:  data/derived/01_relative_cover/cover_long.rds (destination pool);
 #         data/derived/02_strength/strength_df.rds (W, T, P, TP per experiment);
 #         data/derived/03_temporal/classes_by_anchor.rds, stability.csv,
-#         flows.rds (Fig 1 panel a, redrawn unchanged)
+#         flows.rds (Fig 2 panel a, redrawn unchanged)
 # Writes: data/derived/07a_colonizers/models/<experiment_id>.rds, by_year.rds,
 #         strength_df.rds/.csv (all years), strength_df_y3.rds/.csv (years >= 3),
 #         presence_classes.csv, stability.csv, never_present.csv;
-#         figures/main/fig1.png (panel a unchanged, panel b below);
+#         figures/main/fig2.png (panel a unchanged, panel b below);
 #         figures/appendix/figS17.png; reports/07a_colonizers.md
 # Checks: 402 colonizer effects, 236 species, 39 experiments, 20 gradients in the
 #         destination pool; the pool-size rule (at least 5 colonizer species) drops 11
@@ -25,7 +25,7 @@
 # a glmmTMB model of the warmed plots only (one residual variance per species, as
 # the residents' model), A0_dest the destination-control cover averaged over
 # years, log(100 x cover + 1) as the residents' A0 (reopened 2 Nov; log from 3 Nov); strength averaged over all years and over
-# years 3 and later, both kept until the stability is reviewed; Fig 1 panel b
+# years 3 and later, both kept until the stability is reviewed; Fig 2 panel b
 # below panel a, three classes (absent, present (ns), present); the 44 species
 # never present in a warmed plot reported as a count; the residents' pool-size rule
 # applied to colonizers too, at least 5 colonizer species per experiment (consistency).
@@ -156,7 +156,7 @@ by_year <- bind_rows(lapply(experiment_ids, function(e) {
 stopifnot(!anyDuplicated(by_year[c("experiment_id", "species", "year")]))
 present <- colonizers |> filter(treatment == "warmed") |> mutate(year = as.integer(as.character(year))) |>
   summarise(present = any(relative_cover > 0), .by = c(experiment_id, species, year))
-class_levels <- c("Present", "Present (ns)", "Absent") # top down in Fig 1b (decided 2 Nov)
+class_levels <- c("Present", "Present (ns)", "Absent") # top down in Fig 2b (decided 2 Nov)
 classes <- by_year |> filter(year %in% anchors) |>
   left_join(present, by = c("experiment_id", "species", "year")) |>
   mutate(class = factor(case_when(!present ~ "Absent", # read from the raw warmed cover (PLAN.md)
@@ -192,7 +192,7 @@ write.csv(select(classes, experiment_id, species, year, estimate, p.value, prese
 write.csv(select(stability, pair, n, presence_agreement, ccc), file.path(out_dir, "stability.csv"), row.names = FALSE)
 write.csv(never, file.path(out_dir, "never_present.csv"), row.names = FALSE)
 
-# ---- Fig 1: panel a as step 03 draws it (unchanged), panel b the colonizers below --
+# ---- Fig 2: panel a as step 03 draws it (unchanged), panel b the colonizers below --
 # copied from analysis/03_temporal.R:102-164 (draw_fig1), with the classes,
 # colours, sides and box text as arguments so that panel b can use it
 draw_panel <- function(classes, stability, class_levels, cols, side, strong, box_text, box_title, tag) {
@@ -255,10 +255,10 @@ pb <- draw_panel(classes, stability, class_levels,
                  side = function(cl) ifelse(cl == "Absent", "absent", "present"), strong = "Present",
                  box_text = sprintf("Presence agreement: %.2f\nConcordance correlation\ncoefficient: %.2f", stability$presence_agreement, stability$ccc),
                  box_title = "Agreement of colonizer warmed cover between adjacent years", tag = "b)   Colonizing species")
-ggsave("figures/main/fig1.png", patchwork::wrap_plots(pa, pb, ncol = 1), width = 14, height = 17, dpi = 150, bg = "white")
+ggsave("figures/main/fig2.png", patchwork::wrap_plots(pa, pb, ncol = 1), width = 14, height = 17, dpi = 150, bg = "white")
 
 # ---- Diagnostic: all years against years >= 3, and the strength used downstream -------
-# mirrors the residents' figure of step 03b (decided 2 Nov): agreement between anchors is in Fig 1
+# mirrors the residents' figure of step 03b (decided 2 Nov): agreement between anchors is in Fig 2
 cmp <- inner_join(select(strength_df, effect_id, all_years = strength), select(strength_df_y3, effect_id, from_year_3 = strength), by = "effect_id")
 lim <- range(c(cmp$all_years, cmp$from_year_3))
 d1 <- ggplot(cmp, aes(all_years, from_year_3)) + geom_abline(colour = "grey60") + geom_point(alpha = 0.5, size = 2, colour = "#5E3C99") +
@@ -315,7 +315,7 @@ report <- c(
   "", paste0("All years against years 3 and later, on the ", nrow(cmp), " effects with both: Pearson r ", f3(cor(cmp$all_years, cmp$from_year_3)),
              ", concordance correlation ", f3(DescTools::CCC(cmp$all_years, cmp$from_year_3)$rho.c$est), "."),
   "", "![Stability](../figures/appendix/figS17.png)",
-  "", "## Fig 1", "", "![Fig 1](../figures/main/fig1.png)", "",
+  "", "## Fig 2", "", "![Fig 2](../figures/main/fig2.png)", "",
   paste0("Panel a is step 03's, redrawn from its saved classes and flows with the same code; panel b the colonizers below it (decided 2 Nov). ",
          "Ribbons between absent and present are labelled where they enter the next anchor, with their count and their share of the class they started from; ",
          "those that start or end in Present are drawn darker."),
